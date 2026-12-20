@@ -27,12 +27,15 @@
   // Showreel: pick the right file for the screen, autoplay muted, retry if the browser blocks it
   var reel = document.querySelector('[data-reel]');
   if (reel) {
-    var small = window.matchMedia('(max-width: 700px)').matches;
-    var src = small ? reel.getAttribute('data-src-sm') : reel.getAttribute('data-src-lg');
+    var conn = navigator.connection || {};
+    var slow = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
+    var w = window.innerWidth * (window.devicePixelRatio > 1 ? 1.5 : 1);
+    var src = window.matchMedia('(max-width: 700px)').matches ? reel.getAttribute('data-src-sm')
+      : (w >= 1800 && !slow ? reel.getAttribute('data-src-xl') : reel.getAttribute('data-src-lg'));
     reel.muted = true; reel.defaultMuted = true; reel.setAttribute('muted', '');
     reel.playsInline = true;
     if (src && reel.getAttribute('src') !== src) { reel.src = src; reel.load(); }
-    var tryPlay = function () { var pr = reel.play(); if (pr && pr.catch) pr.catch(function () { showTap(); }); };
+    var tryPlay = function () { var pr = reel.play(); if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'NotAllowedError') showTap(); }); };
     var tap = document.querySelector('[data-reel-tap]');
     var showTap = function () { if (tap && reel.paused) tap.hidden = false; };
     if (tap) tap.addEventListener('click', function () { tap.hidden = true; tryPlay(); });
@@ -42,7 +45,7 @@
       window.addEventListener(ev, function once() { if (reel.paused) tryPlay(); window.removeEventListener(ev, once); }, { passive: true });
     });
     document.addEventListener('visibilitychange', function () { if (!document.hidden && reel.paused) tryPlay(); });
-    setTimeout(function () { if (reel.paused) showTap(); }, 2500);
+    reel.addEventListener('canplay', function () { if (reel.paused) tryPlay(); });
     var snd = document.querySelector('[data-sound]');
     if (snd) snd.addEventListener('click', function () {
       reel.muted = !reel.muted;
