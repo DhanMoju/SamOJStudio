@@ -200,3 +200,9 @@ textarea.input { padding: 14px 18px; resize: vertical; }
   .pn { grid-template-columns: 1fr; }
 }
 .reel-tap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(242,241,237,.92); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
+/* iOS Safari: stop the date field overflowing */
+.two > label, label.f { min-width: 0; }
+.input { display: block; max-width: 100%; min-width: 0; }
+input[type="date"].input { -webkit-appearance: none; appearance: none; text-align: left; line-height: 54px; }
+input[type="date"].input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"].input::-webkit-calendar-picker-indicator { opacity: .7; }
