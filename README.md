@@ -26,7 +26,8 @@ Framework preset: None. Build command: empty. Build output directory: `public`.
 ## To finish
 - **Booking form:** get a free access key at web3forms.com (use Sam's email) and paste it in
   `public/book/index.html` in place of `YOUR_WEB3FORMS_ACCESS_KEY`. Until then the form only shows the thank-you screen.
-- **Showreel:** export `showreel-1080.mp4` (16:9, H.264, no audio, 20–30 s, ~2.5 Mbps ≈ 6–9 MB)
-  and optionally `showreel-vertical.mp4` (9:16 for phones). Put both in `public/video/`.
+- **Videos** live in `public/video/`. Keep every file under 25 MB (Cloudflare's per-file limit).
+  Showreel: `showreel-1080.mp4` (16:9, H.264, no audio, ~6 MB) and `showreel-vertical.mp4` (phones, ~2 MB).
+  Project films load only when someone presses play (`preload="none"`).
 - **Placeholders:** search the project for `[` to find `[EMAIL]`, `[NUMBER]`, `[HANDLE]`, `[PRICE]`, `[CLIENT]` etc.
 - **New photos:** export WebP at 800, 1600 and 2400 px wide, name them `<name>-800.webp` etc. and add to `public/img/`.
