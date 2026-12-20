@@ -24,15 +24,29 @@
   document.querySelectorAll('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { menu.classList.remove('open'); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.classList.remove('open'); });
 
-  // Showreel: muted autoplay, sound toggle, respect reduced motion
+  // Showreel: pick the right file for the screen, autoplay muted, retry if the browser blocks it
   var reel = document.querySelector('[data-reel]');
   if (reel) {
-    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var apply = function () { if (mq.matches) { reel.pause(); } else { var p = reel.play(); if (p && p.catch) p.catch(function () {}); } };
-    apply(); if (mq.addEventListener) mq.addEventListener('change', apply);
+    var small = window.matchMedia('(max-width: 700px)').matches;
+    var src = small ? reel.getAttribute('data-src-sm') : reel.getAttribute('data-src-lg');
+    reel.muted = true; reel.defaultMuted = true; reel.setAttribute('muted', '');
+    reel.playsInline = true;
+    if (src && reel.getAttribute('src') !== src) { reel.src = src; reel.load(); }
+    var tryPlay = function () { var pr = reel.play(); if (pr && pr.catch) pr.catch(function () { showTap(); }); };
+    var tap = document.querySelector('[data-reel-tap]');
+    var showTap = function () { if (tap && reel.paused) tap.hidden = false; };
+    if (tap) tap.addEventListener('click', function () { tap.hidden = true; tryPlay(); });
+    reel.addEventListener('playing', function () { if (tap) tap.hidden = true; });
+    tryPlay();
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function once() { if (reel.paused) tryPlay(); window.removeEventListener(ev, once); }, { passive: true });
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && reel.paused) tryPlay(); });
+    setTimeout(function () { if (reel.paused) showTap(); }, 2500);
     var snd = document.querySelector('[data-sound]');
     if (snd) snd.addEventListener('click', function () {
       reel.muted = !reel.muted;
+      if (!reel.muted) tryPlay();
       snd.querySelector('span').textContent = reel.muted ? 'Sound off' : 'Sound on';
       snd.setAttribute('aria-pressed', String(!reel.muted));
     });
