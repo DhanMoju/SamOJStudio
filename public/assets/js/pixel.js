@@ -1,7 +1,7 @@
 /* Pixel-reveal on hover: pixelates the photo in a soft circle around the cursor (mouse/trackpad only). */
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var RADIUS = 120, BLOCK = 16;
+  var RADIUS = 120, BLOCK = 14;
   function coverRect(img, w, h) {               // match CSS object-fit: cover
     var iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(w / iw, h / ih);
     var sw = w / s, sh = h / s;
@@ -22,14 +22,28 @@
       cv.style.left = (b.left - hb.left) + 'px'; cv.style.top = (b.top - hb.top) + 'px';
       cv.style.width = w + 'px'; cv.style.height = h + 'px';
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      // tiny version of the visible crop, then scale up without smoothing = pixels
-      var cols = Math.max(1, Math.round(w / BLOCK)), rows = Math.max(1, Math.round(h / BLOCK));
-      var small = document.createElement('canvas'); small.width = cols; small.height = rows;
+      // Draw the visible crop at full size, then average every block's real pixels,
+      // so each square takes the true colour of what is under it (skin, hair, sky...).
       var c = coverRect(img, w, h);
-      small.getContext('2d').drawImage(img, c[0], c[1], c[2], c[3], 0, 0, cols, rows);
-      px.width = cv.width; px.height = cv.height;
-      pctx.imageSmoothingEnabled = false;
-      pctx.drawImage(small, 0, 0, px.width, px.height);
+      var full = document.createElement('canvas'); full.width = cv.width; full.height = cv.height;
+      var fctx = full.getContext('2d', { willReadFrequently: true });
+      fctx.imageSmoothingQuality = 'high';
+      fctx.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, full.width, full.height);
+      var data = fctx.getImageData(0, 0, full.width, full.height).data;
+      var B = Math.max(4, Math.round(BLOCK * dpr)), W = full.width, H = full.height;
+      px.width = W; px.height = H;
+      for (var by = 0; by < H; by += B) {
+        for (var bx = 0; bx < W; bx += B) {
+          var r0 = 0, g0 = 0, b0 = 0, n = 0, ex = Math.min(bx + B, W), ey = Math.min(by + B, H);
+          for (var y = by; y < ey; y += 2) {
+            for (var x = bx; x < ex; x += 2) {
+              var i = (y * W + x) * 4; r0 += data[i]; g0 += data[i + 1]; b0 += data[i + 2]; n++;
+            }
+          }
+          pctx.fillStyle = 'rgb(' + (r0 / n | 0) + ',' + (g0 / n | 0) + ',' + (b0 / n | 0) + ')';
+          pctx.fillRect(bx, by, ex - bx, ey - by);
+        }
+      }
       ready = true;
     }
     function draw() {
