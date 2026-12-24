@@ -12,9 +12,11 @@
 <script>try{if(localStorage.getItem('samoj-theme')==='night'){document.documentElement.className='t-night'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
-<script src="/assets/js/site.js?v=4" defer></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="/img/logo-black.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<script src="/assets/js/site.js?v=5" defer></script>
 <script src="/assets/js/pixel.js?v=5" defer></script>
 </head>
 <body>

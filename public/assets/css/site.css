@@ -206,3 +206,9 @@ textarea.input { padding: 14px 18px; resize: vertical; }
 input[type="date"].input { -webkit-appearance: none; appearance: none; text-align: left; line-height: 54px; }
 input[type="date"].input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 input[type="date"].input::-webkit-calendar-picker-indicator { opacity: .7; }
+/* instant placeholders */
+.hero .frame { background: var(--lq) center / cover no-repeat, #111110; }
+.hero video { opacity: 0; transition: opacity .5s ease; }
+.hero video.is-ready { opacity: 1; }
+img.media { background-color: var(--ph); }
+@media (max-width: 700px) { .hero .frame { background-image: var(--lqv); } .hero video { object-position: 50% 50%; } }

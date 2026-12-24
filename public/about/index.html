@@ -12,9 +12,11 @@
 <script>try{if(localStorage.getItem('samoj-theme')==='night'){document.documentElement.className='t-night'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
-<script src="/assets/js/site.js?v=4" defer></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="/img/logo-black.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<script src="/assets/js/site.js?v=5" defer></script>
 <script src="/assets/js/pixel.js?v=5" defer></script>
 </head>
 <body>
@@ -36,7 +38,7 @@
 
 <section class="pad" style="padding-top:64px;padding-bottom:56px"><h1 class="giant">about</h1></section>
 <section class="pad about-main">
-<div><img class="media r45" src="/img/sam-portrait-4x5-1600.webp" srcset="/img/sam-portrait-4x5-800.webp 800w, /img/sam-portrait-4x5-1600.webp 1600w, /img/sam-portrait-4x5-1717.webp 1717w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="2000" alt="Portrait of Samuel Adeniyi in a patterned shirt against a dark background" fetchpriority="high" decoding="async"></div>
+<div><img class="media r45" src="/img/sam-portrait-4x5-1600.webp" srcset="/img/sam-portrait-4x5-800.webp 800w, /img/sam-portrait-4x5-1600.webp 1600w, /img/sam-portrait-4x5-1717.webp 1717w" sizes="(max-width: 700px) 100vw, 40vw" width="1600" height="2000" alt="Portrait of Samuel Adeniyi in a patterned shirt against a dark background" fetchpriority="high" decoding="async" style="background:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoUABkAPsVOnkynpCKtt+gBsBiJYwDDcDJP1aL5QX68PfxAzWS914AA/vaIDnJytAMvDYojtcFZ8TiHke2PcKyljlX+1zbcEXE/aW3uREhtdiRBE97Ee1WltGO0p8CfO4OaBWP7mn/9IfJ7F2qh0TpTpRTgjXzKtEgSToBAShOo5IyB05b/JXT7MHTtZphMfpqYAA==) center/cover"></div>
 <div>
 <p class="lead">Hey, I&#x27;m Samuel Adewale Adeniyi, a visual storyteller based in Maryland, USA. I create cinematic photography and films for weddings, portraits, and brands.</p>
 <div class="facts"><div><p class="label">Based in</p><p class="v">Maryland, USA</p></div><div><p class="label">Grew up in</p><p class="v">Lagos, Nigeria</p></div><div><p class="label">Shoots</p><p class="v">Weddings, portraits &amp; brands</p></div></div>

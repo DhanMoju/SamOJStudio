@@ -12,9 +12,11 @@
 <script>try{if(localStorage.getItem('samoj-theme')==='night'){document.documentElement.className='t-night'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
-<script src="/assets/js/site.js?v=4" defer></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="/img/logo-black.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<script src="/assets/js/site.js?v=5" defer></script>
 <script src="/assets/js/pixel.js?v=5" defer></script>
 </head>
 <body>
@@ -57,7 +59,7 @@
 </section>
 <section class="pad the-set" id="the-set">
 <div class="section-head"><h2>the set</h2><span>2 photos</span></div>
-<div class="set-grid"><figure><img class="media r45" src="/img/worship-night-4x5-1600.webp" srcset="/img/worship-night-4x5-800.webp 800w, /img/worship-night-4x5-1600.webp 1600w, /img/worship-night-4x5-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="2000" alt="Worship night, photo 1" loading="lazy" decoding="async"><figcaption><span>1 / 2</span></figcaption></figure><figure><img class="media r169" src="/img/worship-night-16x9-1600.webp" srcset="/img/worship-night-16x9-800.webp 800w, /img/worship-night-16x9-1600.webp 1600w, /img/worship-night-16x9-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="900" alt="Worship night, photo 2" loading="lazy" decoding="async"><figcaption><span>2 / 2</span></figcaption></figure></div>
+<div class="set-grid"><figure><img class="media r45" src="/img/worship-night-4x5-1600.webp" srcset="/img/worship-night-4x5-800.webp 800w, /img/worship-night-4x5-1600.webp 1600w, /img/worship-night-4x5-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="2000" alt="Worship night, photo 1" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwBACdASoUABkAPt1WpkyopCOiN/VYARAbiWUALvbAPI5ivc90I4OBE4MZeWFZkoAA/vWsP97Z9tkitI8brx8GVaps8z29Nw8Nz1IRBmUoKFT0Kcmk882SMmC+1NqX/8+GIzcBPnt++joDazh2m+1/uhwy2nVDc8FPgqrV7tzQwVYH2h/DOtoYfJZUZ4T2fpZnZV9bVXbt06bBEAA=) center/cover"><figcaption><span>1 / 2</span></figcaption></figure><figure><img class="media r169" src="/img/worship-night-16x9-1600.webp" srcset="/img/worship-night-16x9-800.webp 800w, /img/worship-night-16x9-1600.webp 1600w, /img/worship-night-16x9-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="900" alt="Worship night, photo 2" loading="lazy" decoding="async" style="background:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAAsAPt1cp00opSOiMAgBEBuJZQDA7f/gLhlpj4jErNLEnAAA/vMJT0td+Eb7A+0vdEQ+riBJLV8kKWgG2WJXqT2sz1cD4jRvS4GdHWNd7Sd8V02BLb46aZvwOxpZ4XvVi5tp0LMyFnVvlOgyOMGJ2Od2ZUYXO7Mp420AAAA=) center/cover"><figcaption><span>2 / 2</span></figcaption></figure></div>
 </section>
 <nav class="pad pn" aria-label="More projects"><a href="/work/wedding-film"><small>← Previous</small><b>[COUPLE NAMES]</b></a><a href="/work/ojigulu-and-robinson"><small>Next →</small><b>Ojigulu &amp; Robinson</b></a></nav>
 </main>

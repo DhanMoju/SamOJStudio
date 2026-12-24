@@ -32,6 +32,9 @@
     var w = window.innerWidth * (window.devicePixelRatio > 1 ? 1.5 : 1);
     var src = window.matchMedia('(max-width: 700px)').matches ? reel.getAttribute('data-src-sm')
       : (w >= 1800 && !slow ? reel.getAttribute('data-src-xl') : reel.getAttribute('data-src-lg'));
+    var isSmall = window.matchMedia('(max-width: 700px)').matches;
+    var poster = isSmall ? reel.getAttribute('data-poster-sm') : reel.getAttribute('data-poster-lg');
+    if (poster) { reel.poster = poster; var pi = new Image(); pi.onload = function () { reel.classList.add('is-ready'); }; pi.src = poster; }
     reel.muted = true; reel.defaultMuted = true; reel.setAttribute('muted', '');
     reel.playsInline = true;
     if (src && reel.getAttribute('src') !== src) { reel.src = src; reel.load(); }
@@ -39,7 +42,8 @@
     var tap = document.querySelector('[data-reel-tap]');
     var showTap = function () { if (tap && reel.paused) tap.hidden = false; };
     if (tap) tap.addEventListener('click', function () { tap.hidden = true; tryPlay(); });
-    reel.addEventListener('playing', function () { if (tap) tap.hidden = true; });
+    reel.addEventListener('playing', function () { reel.classList.add('is-ready'); if (tap) tap.hidden = true; });
+    reel.addEventListener('loadeddata', function () { reel.classList.add('is-ready'); });
     tryPlay();
     ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, function once() { if (reel.paused) tryPlay(); window.removeEventListener(ev, once); }, { passive: true });
